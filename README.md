@@ -15,7 +15,7 @@ Fouling in crude pre-heat exchangers raises pressure drop and lowers ΔT. The go
 | Size | 30 daily rows, 4 signals: `DeltaT_HE`, `Pressure_Drop`, `Pump_Head`, `Motor_Current` |
 | Label | `RUL` goes 149 → 120, one day per day. **It is a countdown, not measured from a real failure.** `[FILL IN: how the starting value 149 was chosen]` |
 | Classes | NORMAL (RUL ≥ 130), DEGRADING (125–129), CRITICAL (< 125) |
-| File | `data/cdu_dataset.csv` (SHA-256 `bd2bb2aa74f29d75d365c2a376e6500f561651e2e7dfd9064cde556023c53cec`) |
+| File | `cdu_dataset.csv` (SHA-256 `bd2bb2aa74f29d75d365c2a376e6500f561651e2e7dfd9064cde556023c53cec`) |
 
 Because the label is a linear countdown and the sensors drift monotonically, a model can predict RUL mostly by recognising "how far along the trend we are". This limits what the results can prove.
 
@@ -47,12 +47,12 @@ Planned seed counts were 10/5/10; time limits stopped runs early. Protocol A GRU
 
 *Why A is optimistic:* augmentation is applied **before** the split and the scaler is fitted on all rows, so near-duplicate windows appear in train and test. The thesis numbers (0.277, 0.672) are lower than every replication run (min 0.86), so they are probably best runs.
 
-### 4.4 What this means
+### 4.3 What this means
 - With 30 points from one unit, the deep model does not beat a linear model. The honest conclusion is that this dataset cannot justify a CNN-GRU.
 - The model should not be trusted outside the range of the training data. The app warns when inputs leave that range.
 - CNN-GRU vs CNN-LSTM: the GRU has 18.7% fewer parameters, but its accuracy advantage is not established (3 of 7 seeds in the replication, and LSTM is better in B and C).
 
-## 5. Known problems in `notebook/PREDICTIVE_MAINTENANCE_CDU.ipynb`
+## 5. Known problems in `PREDICTIVE_MAINTENANCE_CDU.ipynb`
 1. Augmentation and scaling happen before the train/test split (leakage).
 2. After augmentation the rows are sorted by day, so each copy of a day sits next to its 4 noisy twins. A "5-day window" therefore covers only 1–2 distinct days (checked: 29 windows contain 1 distinct day, 116 contain 2). The model in this notebook is not trained on real 5-day sequences, while the app feeds it 5 consecutive days. This mismatch may explain the poor chronological score in section 4.2. The exported v1.0.0 model came from this notebook (never re-trained).
 3. The 30-day forecast function blends the model output with a hand-written linear trend (60%), smooths it and adds random noise. **That curve is illustrative only and is not a model prediction.** Do not read the forecast table as evidence of accuracy.
@@ -67,9 +67,14 @@ Planned seed counts were 10/5/10; time limits stopped runs early. Protocol A GRU
 ## 7. Run it
 ```bash
 pip install tensorflow scikit-learn pandas scipy matplotlib
-jupyter notebook notebook/PREDICTIVE_MAINTENANCE_CDU.ipynb   # or open in Google Colab
+jupyter notebook PREDICTIVE_MAINTENANCE_CDU.ipynb   # or open in Google Colab
+
+# Evaluasi ulang (menghasilkan results_*.json)
+python rul_eval.py --protocol B --seeds 0-2 --out results_B.json
+python analyze.py
 ```
 `[FILL IN: Python and library versions]`
+
 
 ## 8. Related
 - iOS app that runs the exported model on-device with Core ML: `[link to the iOS repository]`
