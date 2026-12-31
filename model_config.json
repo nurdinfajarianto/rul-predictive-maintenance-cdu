@@ -1,0 +1,110 @@
+{
+  "lookback": 5,
+  "feature_cols": [
+    "DeltaT_HE",
+    "Pressure_Drop",
+    "Pump_Head",
+    "Motor_Current",
+    "Fouling_Index",
+    "dDeltaT",
+    "dPressure",
+    "dCurrent",
+    "Roll_DeltaT",
+    "Roll_Pressure",
+    "Roll_Current"
+  ],
+  "x_min": [
+    22.15,
+    0.82,
+    25.58,
+    48.19,
+    0.0,
+    -0.3299999999999983,
+    0.0,
+    -0.4099999999999966,
+    22.426666666666666,
+    0.82,
+    48.205
+  ],
+  "x_max": [
+    25.47,
+    1.38,
+    32.4,
+    58.68,
+    1.0,
+    0.28999999999999915,
+    0.040000000000000036,
+    1.0499999999999972,
+    25.47,
+    1.36,
+    58.18
+  ],
+  "y_min": 120.0,
+  "y_max": 149.0,
+  "fouling": {
+    "pd_min": 0.82,
+    "pd_max": 1.38,
+    "dt_min": 22.15,
+    "dt_max": 25.47
+  },
+  "thresholds": {
+    "normal": 130,
+    "degrading": 125
+  },
+  "model_version": "2.0.0",
+  "trained_at": "2026-12-30",
+  "training": {
+    "pipeline": "windows before augmentation, scaler on training days, fixed 150 epochs",
+    "seed": 42,
+    "epochs": 150,
+    "train_days": 30,
+    "windows": 130
+  },
+  "evaluation": {
+    "protocol": "rolling-origin, asal T = 12, 15, 18, 21, 24, 27; uji T+1..T+3; scaler, batas Fouling Index dan augmentasi hanya data <= T; rata-rata 3 seed",
+    "rows": [
+      {
+        "name": "CNN-GRU",
+        "mae": 2.4,
+        "rmse": 2.63
+      },
+      {
+        "name": "CNN-LSTM",
+        "mae": 2.32,
+        "rmse": 2.5
+      },
+      {
+        "name": "Ridge (11 fitur)",
+        "mae": 0.35,
+        "rmse": 0.42
+      },
+      {
+        "name": "Rata-rata RUL latih",
+        "mae": 11.25,
+        "rmse": 11.57
+      }
+    ]
+  },
+  "evaluation_note": "Honest numbers come from rolling-origin (B) and chronological (C) runs in summary.json. On this 30-day dataset Ridge is more accurate than the CNN-GRU.",
+  "data_sha256": "bd2bb2aa74f29d75d365c2a376e6500f561651e2e7dfd9064cde556023c53cec",
+  "libraries": {
+    "tensorflow": "2.22.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.3",
+    "coremltools": "9.0",
+    "torch": "2.16.0"
+  },
+  "metrics_rolling_origin": {
+    "MAE": 2.4046774387911514,
+    "RMSE": 2.6256455145379847,
+    "MAPE": 1.8782522457771256,
+    "R2": 0.742821052945673
+  },
+  "metrics_chronological": {
+    "MAE": 4.58464150565366,
+    "RMSE": 4.842609347575653,
+    "MAPE": 3.7607390537071974,
+    "R2": -7.218715391082928
+  },
+  "uncertainty_days": 2.63
+}

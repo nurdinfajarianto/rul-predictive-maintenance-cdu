@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn
+tensorflow>=2.16
+# only for convert_coreml.py:
+torch
+coremltools
