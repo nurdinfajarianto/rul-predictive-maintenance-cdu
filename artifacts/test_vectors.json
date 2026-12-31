@@ -1,0 +1,226 @@
+[
+ {
+  "readings": [
+   {
+    "Hari": 4,
+    "DeltaT_HE": 25.11,
+    "Pressure_Drop": 0.87,
+    "Pump_Head": 31.35,
+    "Motor_Current": 49.64
+   },
+   {
+    "Hari": 5,
+    "DeltaT_HE": 24.79,
+    "Pressure_Drop": 0.87,
+    "Pump_Head": 31.01,
+    "Motor_Current": 49.24
+   },
+   {
+    "Hari": 6,
+    "DeltaT_HE": 25.02,
+    "Pressure_Drop": 0.9,
+    "Pump_Head": 31.02,
+    "Motor_Current": 49.53
+   },
+   {
+    "Hari": 7,
+    "DeltaT_HE": 24.7,
+    "Pressure_Drop": 0.92,
+    "Pump_Head": 30.68,
+    "Motor_Current": 50.51
+   },
+   {
+    "Hari": 8,
+    "DeltaT_HE": 24.74,
+    "Pressure_Drop": 0.93,
+    "Pump_Head": 30.49,
+    "Motor_Current": 50.46
+   },
+   {
+    "Hari": 9,
+    "DeltaT_HE": 24.53,
+    "Pressure_Drop": 0.96,
+    "Pump_Head": 29.99,
+    "Motor_Current": 51.13
+   },
+   {
+    "Hari": 10,
+    "DeltaT_HE": 24.53,
+    "Pressure_Drop": 0.98,
+    "Pump_Head": 30.15,
+    "Motor_Current": 51.14
+   }
+  ],
+  "actual_rul": 140,
+  "expected_rul": 137.4673461318016,
+  "expected_fouling_last": 0.2844234079173835
+ },
+ {
+  "readings": [
+   {
+    "Hari": 14,
+    "DeltaT_HE": 24.15,
+    "Pressure_Drop": 1.07,
+    "Pump_Head": 28.99,
+    "Motor_Current": 53.15
+   },
+   {
+    "Hari": 15,
+    "DeltaT_HE": 23.93,
+    "Pressure_Drop": 1.11,
+    "Pump_Head": 28.76,
+    "Motor_Current": 53.33
+   },
+   {
+    "Hari": 16,
+    "DeltaT_HE": 23.87,
+    "Pressure_Drop": 1.11,
+    "Pump_Head": 28.53,
+    "Motor_Current": 53.31
+   },
+   {
+    "Hari": 17,
+    "DeltaT_HE": 23.65,
+    "Pressure_Drop": 1.14,
+    "Pump_Head": 28.53,
+    "Motor_Current": 53.98
+   },
+   {
+    "Hari": 18,
+    "DeltaT_HE": 23.56,
+    "Pressure_Drop": 1.15,
+    "Pump_Head": 28.09,
+    "Motor_Current": 54.41
+   },
+   {
+    "Hari": 19,
+    "DeltaT_HE": 23.46,
+    "Pressure_Drop": 1.17,
+    "Pump_Head": 28.1,
+    "Motor_Current": 54.49
+   },
+   {
+    "Hari": 20,
+    "DeltaT_HE": 23.47,
+    "Pressure_Drop": 1.2,
+    "Pump_Head": 27.94,
+    "Motor_Current": 55.54
+   }
+  ],
+  "actual_rul": 130,
+  "expected_rul": 129.54636093974113,
+  "expected_fouling_last": 0.6404905335628227
+ },
+ {
+  "readings": [
+   {
+    "Hari": 19,
+    "DeltaT_HE": 23.46,
+    "Pressure_Drop": 1.17,
+    "Pump_Head": 28.1,
+    "Motor_Current": 54.49
+   },
+   {
+    "Hari": 20,
+    "DeltaT_HE": 23.47,
+    "Pressure_Drop": 1.2,
+    "Pump_Head": 27.94,
+    "Motor_Current": 55.54
+   },
+   {
+    "Hari": 21,
+    "DeltaT_HE": 23.19,
+    "Pressure_Drop": 1.21,
+    "Pump_Head": 27.83,
+    "Motor_Current": 55.46
+   },
+   {
+    "Hari": 22,
+    "DeltaT_HE": 23.0,
+    "Pressure_Drop": 1.23,
+    "Pump_Head": 27.52,
+    "Motor_Current": 56.14
+   },
+   {
+    "Hari": 23,
+    "DeltaT_HE": 23.29,
+    "Pressure_Drop": 1.25,
+    "Pump_Head": 27.33,
+    "Motor_Current": 56.67
+   },
+   {
+    "Hari": 24,
+    "DeltaT_HE": 23.13,
+    "Pressure_Drop": 1.28,
+    "Pump_Head": 27.29,
+    "Motor_Current": 56.48
+   },
+   {
+    "Hari": 25,
+    "DeltaT_HE": 22.8,
+    "Pressure_Drop": 1.29,
+    "Pump_Head": 26.82,
+    "Motor_Current": 56.83
+   }
+  ],
+  "actual_rul": 125,
+  "expected_rul": 124.41188690066338,
+  "expected_fouling_last": 0.8217512908777966
+ },
+ {
+  "readings": [
+   {
+    "Hari": 24,
+    "DeltaT_HE": 23.13,
+    "Pressure_Drop": 1.28,
+    "Pump_Head": 27.29,
+    "Motor_Current": 56.48
+   },
+   {
+    "Hari": 25,
+    "DeltaT_HE": 22.8,
+    "Pressure_Drop": 1.29,
+    "Pump_Head": 26.82,
+    "Motor_Current": 56.83
+   },
+   {
+    "Hari": 26,
+    "DeltaT_HE": 22.72,
+    "Pressure_Drop": 1.3,
+    "Pump_Head": 26.78,
+    "Motor_Current": 56.59
+   },
+   {
+    "Hari": 27,
+    "DeltaT_HE": 22.47,
+    "Pressure_Drop": 1.32,
+    "Pump_Head": 26.31,
+    "Motor_Current": 57.5
+   },
+   {
+    "Hari": 28,
+    "DeltaT_HE": 22.66,
+    "Pressure_Drop": 1.34,
+    "Pump_Head": 26.28,
+    "Motor_Current": 57.6
+   },
+   {
+    "Hari": 29,
+    "DeltaT_HE": 22.47,
+    "Pressure_Drop": 1.36,
+    "Pump_Head": 26.09,
+    "Motor_Current": 58.26
+   },
+   {
+    "Hari": 30,
+    "DeltaT_HE": 22.15,
+    "Pressure_Drop": 1.38,
+    "Pump_Head": 25.58,
+    "Motor_Current": 58.68
+   }
+  ],
+  "actual_rul": 120,
+  "expected_rul": 121.84981517493725,
+  "expected_fouling_last": 1.0
+ }
+]

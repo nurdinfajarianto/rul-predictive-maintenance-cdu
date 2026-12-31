@@ -11,9 +11,9 @@ Fouling in crude pre-heat exchangers raises pressure drop and lowers ΔT. The go
 ## 2. Data
 | Item | Value |
 |---|---|
-| Source | PPSDM Migas Cepu, CDU operating data. Publication permitted for the thesis. `[FILL IN: how the readings were collected, e.g. operator log / DCS export, and the sampling interval]` |
+| Source | PPSDM Migas Cepu, CDU operating data. Publication permitted for the thesis. One reading per day for 30 days from the plant's training CDU. The collection method (operator log, DCS export or manual notes) is not documented in the thesis dataset. |
 | Size | 30 daily rows, 4 signals: `DeltaT_HE`, `Pressure_Drop`, `Pump_Head`, `Motor_Current` |
-| Label | `RUL` goes 149 → 120, one day per day. **It is a countdown, not measured from a real failure.** `[FILL IN: how the starting value 149 was chosen]` |
+| Label | `RUL` goes 149 → 120, one day per day. **It is a countdown, not measured from a real failure.** The thesis does not explain why the count starts at 149; treat it as an assumed starting value. |
 | Classes | NORMAL (RUL ≥ 130), DEGRADING (125–129), CRITICAL (< 125) |
 | File | `cdu_dataset.csv` (SHA-256 `bd2bb2aa74f29d75d365c2a376e6500f561651e2e7dfd9064cde556023c53cec`) |
 
@@ -54,7 +54,7 @@ Planned seed counts were 10/5/10; time limits stopped runs early. Protocol A GRU
 
 ## 5. Known problems in `PREDICTIVE_MAINTENANCE_CDU.ipynb`
 1. Augmentation and scaling happen before the train/test split (leakage).
-2. After augmentation the rows are sorted by day, so each copy of a day sits next to its 4 noisy twins. A "5-day window" therefore covers only 1–2 distinct days (checked: 29 windows contain 1 distinct day, 116 contain 2). The model in this notebook is not trained on real 5-day sequences, while the app feeds it 5 consecutive days. This mismatch may explain the poor chronological score in section 4.2. The exported v1.0.0 model came from this notebook (never re-trained).
+2. After augmentation the rows are sorted by day, so each copy of a day sits next to its 4 noisy twins. A "5-day window" therefore covers only 1–2 distinct days (checked: 29 windows contain 1 distinct day, 116 contain 2). The model in this notebook is not trained on real 5-day sequences, while the app feeds it 5 consecutive days. This mismatch may explain the poor chronological score in section 4.2. The v1.0.0 model in the first version of the iOS app came from this notebook. It was replaced by v2.0.0, trained with `train_rul.py` (windows built before augmentation, scaler from training days, fixed 150 epochs).
 3. The 30-day forecast function blends the model output with a hand-written linear trend (60%), smooths it and adds random noise. **That curve is illustrative only and is not a model prediction.** Do not read the forecast table as evidence of accuracy.
 4. The closing text recommends actions (e.g. "clean on day 35") that are hard-coded strings, not computed.
 
@@ -66,18 +66,27 @@ Planned seed counts were 10/5/10; time limits stopped runs early. Protocol A GRU
 
 ## 7. Run it
 ```bash
-pip install tensorflow scikit-learn pandas scipy matplotlib
-jupyter notebook PREDICTIVE_MAINTENANCE_CDU.ipynb   # or open in Google Colab
+pip install -r requirements.txt
 
-# Evaluasi ulang (menghasilkan results_*.json)
+# 1. Re-evaluation (writes results_*.json; 3 protocols x several seeds, slow on CPU)
+python rul_eval.py --protocol A --seeds 0-6 --out results_A.json
 python rul_eval.py --protocol B --seeds 0-2 --out results_B.json
-python analyze.py
-```
-`[FILL IN: Python and library versions]`
+python rul_eval.py --protocol C --seeds 0-5 --out results_C.json
+python analyze.py                      # -> summary.json
 
+# 2. Corrected final model (about 30 s): Keras model, Ridge, scaler, model_config.json
+python train_rul.py --out artifacts
+
+# 3. Core ML export + app files (needs torch and coremltools; Core ML cannot run on Linux)
+python convert_coreml.py --artifacts artifacts
+python build_app_assets.py --artifacts artifacts
+```
+Original thesis notebook: `PREDICTIVE_MAINTENANCE_CDU.ipynb` (open in Google Colab).
+
+Environment used for the files in `artifacts/`: see `artifacts/model_config.json` → `libraries`.
 
 ## 8. Related
-- iOS app that runs the exported model on-device with Core ML: `[link to the iOS repository]`
-- Thesis document: `[FILL IN: link or citation]`
+- iOS app that runs the exported model on-device with Core ML: `https://github.com/nurdinfajarianto/rul-predictor-ios`
+- Thesis: Fajarianto, N. (2026). Undergraduate thesis, Industrial Engineering, Universitas Muhammadiyah Malang. (Repository link to be added if published.)
 
 Author: Nurdin Fajarianto

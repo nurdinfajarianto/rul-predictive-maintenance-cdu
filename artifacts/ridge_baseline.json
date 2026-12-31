@@ -1,0 +1,35 @@
+{
+  "model_name": "Ridge",
+  "model_version": "ridge-2.0",
+  "alpha": 0.001,
+  "feature_cols": [
+    "DeltaT_HE",
+    "Pressure_Drop",
+    "Pump_Head",
+    "Motor_Current",
+    "Fouling_Index",
+    "dDeltaT",
+    "dPressure",
+    "dCurrent",
+    "Roll_DeltaT",
+    "Roll_Pressure",
+    "Roll_Current"
+  ],
+  "coefficients": [
+    0.2202275550943116,
+    -11.46984765403249,
+    0.7403843134200659,
+    -0.09338300744413952,
+    -3.5771350845691674,
+    -0.5938780429415631,
+    1.1050966019622557,
+    0.23260580156542132,
+    3.012021343122567,
+    -1.553578850219751,
+    -0.22427463263324382
+  ],
+  "intercept": 68.38415300251842,
+  "input": "RAW 11 features of the LAST day of the window (unscaled)",
+  "uncertainty_days": 0.42,
+  "rolling_origin_mae": 0.35
+}
